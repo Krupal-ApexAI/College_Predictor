@@ -34,14 +34,7 @@ st.set_page_config(
 # ── Theme Selection ───────────────────────────────────────────────────────────
 with st.sidebar:
     st.markdown('<div class="sidebar-section" style="margin-top: 0; padding-bottom: 0.2rem; border-bottom: none;">🎨 UI Theme</div>', unsafe_allow_html=True)
-    theme_choice = st.selectbox(
-        "Select App Theme",
-        options=["🌙 Dark Mode", "☀️ Light Mode"],
-        index=0,
-        help="Switch between Light and Dark visual styles.",
-        label_visibility="collapsed"
-    )
-    is_dark = "Dark" in theme_choice
+    is_dark = st.toggle("🌙 Dark Mode", value=True, help="Toggle between Light and Dark mode.")
 
 # Define all theme color variables
 if is_dark:
