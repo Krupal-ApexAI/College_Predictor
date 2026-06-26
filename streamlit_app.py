@@ -38,79 +38,79 @@ with st.sidebar:
 
 # Define all theme color variables
 if is_dark:
-    bg_gradient = "linear-gradient(180deg, #0b0f19 0%, #0c101d 100%)"
-    bg_solid = "#0b0f19"
-    sidebar_bg = "linear-gradient(180deg, #0b0f19 0%, #0f1629 100%)"
-    sidebar_solid = "#0b0f19"
-    text_primary = "#e2e8f0"
-    text_secondary = "#94a3b8"
-    card_bg = "rgba(255, 255, 255, 0.03)"
-    card_border = "rgba(255, 255, 255, 0.08)"
-    info_bg = "rgba(99, 102, 241, 0.06)"
-    info_border = "rgba(99, 102, 241, 0.15)"
-    info_text = "#a5b4fc"
-    accent_purple = "#c4b5fd"
-    accent_pink = "#f472b6"
-    metric_val_color = "#e2e8f0"
-    header_border = "rgba(255, 255, 255, 0.06)"
-    chip_bg = "rgba(99, 102, 241, 0.08)"
-    chip_text = "#a5b4fc"
-    color_safe = "#10b981"
-    color_moderate = "#f59e0b"
-    color_ambitious = "#ef4444"
-    card_shadow = "0 4px 24px rgba(0, 0, 0, 0.12)"
-    card_hover_shadow = "0 8px 32px rgba(0, 0, 0, 0.18)"
+    theme_css = """
+    :root {
+        --text-color: #e2e8f0;
+        --background-color: #0b0f19;
+        --card-bg: rgba(255, 255, 255, 0.03);
+        --card-border: rgba(255, 255, 255, 0.08);
+        --accent-purple: #c4b5fd;
+        --accent-pink: #f472b6;
+        --info-bg: rgba(99, 102, 241, 0.06);
+        --info-border: rgba(99, 102, 241, 0.15);
+        --info-text: #a5b4fc;
+        --chip-bg: rgba(99, 102, 241, 0.08);
+        --chip-text: #a5b4fc;
+        --color-safe: #10b981;
+        --color-moderate: #f59e0b;
+        --color-ambitious: #ef4444;
+        --background-gradient: linear-gradient(180deg, #0b0f19 0%, #0c101d 100%);
+        --sidebar-background: linear-gradient(180deg, #0b0f19 0%, #0f1629 100%);
+        --text-primary: #e2e8f0;
+        --text-secondary: #94a3b8;
+        --header-border: rgba(255, 255, 255, 0.06);
+        --chip-bg-hover: rgba(99, 102, 241, 0.15);
+    }
+    """
 else:
-    # Right/Perfect Light Mode Colors
-    bg_gradient = "linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%)"
-    bg_solid = "#f8fafc"
-    sidebar_bg = "linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%)"
-    sidebar_solid = "#ffffff"
-    text_primary = "#0f172a"
-    text_secondary = "#475569"
-    card_bg = "#ffffff"
-    card_border = "#e2e8f0"
-    info_bg = "rgba(79, 70, 229, 0.05)"
-    info_border = "rgba(79, 70, 229, 0.15)"
-    info_text = "#4f46e5"
-    accent_purple = "#4f46e5"
-    accent_pink = "#db2777"
-    metric_val_color = "#0f172a"
-    header_border = "#cbd5e1"
-    chip_bg = "rgba(79, 70, 229, 0.08)"
-    chip_text = "#4f46e5"
-    color_safe = "#059669"
-    color_moderate = "#d97706"
-    color_ambitious = "#dc2626"
-    card_shadow = "0 4px 20px rgba(15, 23, 42, 0.05)"
-    card_hover_shadow = "0 10px 30px rgba(15, 23, 42, 0.08)"
+    theme_css = """
+    :root {
+        --text-color: #0f172a;
+        --background-color: #f8fafc;
+        --card-bg: #ffffff;
+        --card-border: #e2e8f0;
+        --accent-purple: #4f46e5;
+        --accent-pink: #db2777;
+        --info-bg: rgba(79, 70, 229, 0.05);
+        --info-border: rgba(79, 70, 229, 0.15);
+        --info-text: #4f46e5;
+        --chip-bg: rgba(79, 70, 229, 0.08);
+        --chip-text: #4f46e5;
+        --color-safe: #059669;
+        --color-moderate: #d97706;
+        --color-ambitious: #dc2626;
+        --background-gradient: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+        --sidebar-background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+        --text-primary: #0f172a;
+        --text-secondary: #475569;
+        --header-border: #cbd5e1;
+        --chip-bg-hover: rgba(79, 70, 229, 0.15);
+    }
+    """
 
 # ── Dynamic Stylesheet Injection ──────────────────────────────────────────────
 st.markdown(f"""
 <style>
+    {theme_css}
+
     /* ── Google Fonts ── */
     @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
 
     /* ── Global Reset & Typography ── */
-    html, body, [class*="css"] {{
+    html, body, [class*="css"], .stMarkdown, p, li, label, span, div, h1, h2, h3, h4, h5, h6 {{
         font-family: 'Inter', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
         -webkit-font-smoothing: antialiased;
-        color: {text_primary} !important;
     }}
 
     h1, h2, h3, h4, h5, h6 {{
         font-family: 'Outfit', sans-serif !important;
         font-weight: 700 !important;
         letter-spacing: -0.3px;
-        color: {text_primary} !important;
+        color: var(--text-color) !important;
     }}
 
-    /* Force App backgrounds */
-    .stApp, [data-testid="stAppViewContainer"], .main, [data-testid="stHeader"], html, body {{
-        background: {bg_gradient} !important;
-        background-color: {bg_solid} !important;
-        background-image: none !important;
-        color: {text_primary} !important;
+    p, li, label, span, div {{
+        color: var(--text-color);
     }}
 
     /* ── Main Container ── */
@@ -126,20 +126,23 @@ st.markdown(f"""
     ::-webkit-scrollbar-thumb {{ background: rgba(99,102,241,0.3); border-radius: 3px; }}
     ::-webkit-scrollbar-thumb:hover {{ background: rgba(99,102,241,0.5); }}
 
-    /* ── Sidebar ── */
-    section[data-testid="stSidebar"], [data-testid="stSidebar"] > div {{
-        background: {sidebar_bg} !important;
-        background-color: {sidebar_solid} !important;
-        border-right: 1px solid {card_border} !important;
+    /* Force App backgrounds */
+    .stApp, [data-testid="stAppViewContainer"], .main, [data-testid="stHeader"], html, body {{
+        background: var(--background-gradient) !important;
+        background-color: var(--background-color) !important;
+        background-image: none !important;
+        color: var(--text-color) !important;
     }}
 
-    section[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p,
-    section[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] li {{
-        color: {text_primary} !important;
+    /* Force Sidebar background */
+    section[data-testid="stSidebar"] {{
+        background: var(--sidebar-background) !important;
+        background-color: var(--background-color) !important;
+        border-right: 1px solid var(--card-border) !important;
     }}
 
     section[data-testid="stSidebar"] label {{
-        color: {text_secondary} !important;
+        color: var(--text-secondary) !important;
         font-weight: 700 !important;
         font-size: 0.82rem !important;
         text-transform: uppercase;
@@ -148,28 +151,28 @@ st.markdown(f"""
 
     /* ── Glassmorphism Card ── */
     .glass-card {{
-        background: {card_bg} !important;
-        border: 1px solid {card_border} !important;
+        background: color-mix(in srgb, var(--text-color) 3%, var(--background-color)) !important;
+        border: 1px solid color-mix(in srgb, var(--text-color) 8%, transparent) !important;
         border-radius: 16px;
         padding: 1.5rem;
-        box-shadow: {card_shadow};
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
         transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
     }}
 
     .glass-card:hover {{
         transform: translateY(-2px);
-        border-color: rgba(99,102,241,0.2) !important;
-        box-shadow: {card_hover_shadow};
+        border-color: rgba(99,102,241,0.3) !important;
+        box-shadow: 0 8px 30px rgba(99, 102, 241, 0.08);
     }}
 
     /* ── Metric Cards ── */
     .metric-card {{
-        background: {card_bg} !important;
-        border: 1px solid {card_border} !important;
+        background: color-mix(in srgb, var(--text-color) 3%, var(--background-color)) !important;
+        border: 1px solid color-mix(in srgb, var(--text-color) 8%, transparent) !important;
         border-radius: 16px;
         padding: 1.3rem 1rem;
         text-align: center;
-        box-shadow: {card_shadow};
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
         transition: transform 0.25s ease, border-color 0.25s ease;
     }}
 
@@ -178,22 +181,17 @@ st.markdown(f"""
         border-color: rgba(139,92,246,0.3) !important;
     }}
 
-    .metric-icon {{
-        font-size: 1.4rem;
-        margin-bottom: 0.3rem;
-    }}
-
     .metric-val {{
         font-size: 1.9rem;
         font-weight: 800;
         font-family: 'Outfit', sans-serif;
-        color: {text_primary} !important;
+        color: var(--text-color) !important;
         line-height: 1.1;
     }}
 
     .metric-lbl {{
         font-size: 0.72rem;
-        color: {text_secondary} !important;
+        color: color-mix(in srgb, var(--text-color) 60%, transparent) !important;
         text-transform: uppercase;
         letter-spacing: 1.2px;
         margin-top: 0.4rem;
@@ -207,9 +205,9 @@ st.markdown(f"""
         border-radius: 10px;
         font-size: 0.78rem;
         font-weight: 700;
-        background: color-mix(in srgb, {color_safe} 12%, transparent) !important;
-        color: {color_safe} !important;
-        border: 1px solid color-mix(in srgb, {color_safe} 20%, transparent) !important;
+        background: rgba(16,185,129,0.12) !important;
+        color: #10b981 !important;
+        border: 1px solid rgba(16,185,129,0.2) !important;
     }}
 
     .pill-moderate {{
@@ -218,9 +216,9 @@ st.markdown(f"""
         border-radius: 10px;
         font-size: 0.78rem;
         font-weight: 700;
-        background: color-mix(in srgb, {color_moderate} 12%, transparent) !important;
-        color: {color_moderate} !important;
-        border: 1px solid color-mix(in srgb, {color_moderate} 20%, transparent) !important;
+        background: rgba(245,158,11,0.12) !important;
+        color: #d97706 !important;
+        border: 1px solid rgba(245,158,11,0.2) !important;
     }}
 
     .pill-ambitious {{
@@ -229,9 +227,9 @@ st.markdown(f"""
         border-radius: 10px;
         font-size: 0.78rem;
         font-weight: 700;
-        background: color-mix(in srgb, {color_ambitious} 12%, transparent) !important;
-        color: {color_ambitious} !important;
-        border: 1px solid color-mix(in srgb, {color_ambitious} 20%, transparent) !important;
+        background: rgba(239,68,68,0.12) !important;
+        color: #ef4444 !important;
+        border: 1px solid rgba(239,68,68,0.2) !important;
     }}
 
     /* ── Section Headers ── */
@@ -239,10 +237,10 @@ st.markdown(f"""
         font-family: 'Outfit', sans-serif;
         font-size: 1.15rem;
         font-weight: 800;
-        color: {text_primary} !important;
+        color: var(--text-color) !important;
         margin: 1.5rem 0 0.8rem 0;
         padding-bottom: 0.5rem;
-        border-bottom: 1px solid {header_border} !important;
+        border-bottom: 1px solid color-mix(in srgb, var(--text-color) 10%, transparent) !important;
     }}
 
     /* ── Sidebar Section Headers ── */
@@ -250,37 +248,37 @@ st.markdown(f"""
         font-family: 'Outfit', sans-serif;
         font-size: 0.9rem;
         font-weight: 700;
-        color: {accent_pink} !important;
+        color: #ec4899 !important;
         margin: 1.6rem 0 0.8rem 0;
         padding-bottom: 0.4rem;
-        border-bottom: 1px solid color-mix(in srgb, {accent_pink} 20%, transparent);
+        border-bottom: 1px solid rgba(236, 72, 153, 0.15);
         letter-spacing: 0.3px;
     }}
 
     /* ── Info Box ── */
     .info-box {{
-        background: {info_bg} !important;
-        border: 1px solid {info_border} !important;
+        background: rgba(99,102,241,0.06) !important;
+        border: 1px solid rgba(99,102,241,0.15) !important;
         border-radius: 14px;
         padding: 1rem 1.2rem;
-        color: {info_text} !important;
+        color: #6366f1 !important;
         font-size: 0.88rem;
         line-height: 1.6;
         margin: 1rem 0;
     }}
 
     .info-box strong {{
-        color: {text_primary} !important;
+        color: var(--text-color) !important;
         font-weight: 700;
     }}
 
     /* ── Tabs ── */
     .stApp [data-baseweb="tab-list"] {{
         gap: 4px;
-        background: {card_bg} !important;
+        background: color-mix(in srgb, var(--text-color) 3%, var(--background-color)) !important;
         border-radius: 12px;
         padding: 4px;
-        border: 1px solid {card_border} !important;
+        border: 1px solid color-mix(in srgb, var(--text-color) 8%, transparent) !important;
     }}
 
     .stApp [data-baseweb="tab"] {{
@@ -289,13 +287,13 @@ st.markdown(f"""
         font-weight: 700;
         font-size: 0.88rem;
         font-family: 'Inter', sans-serif;
-        color: {text_secondary} !important;
+        color: color-mix(in srgb, var(--text-color) 60%, transparent) !important;
     }}
 
     .stApp [aria-selected="true"] {{
-        background: {chip_bg} !important;
-        border-color: {info_border} !important;
-        color: {chip_text} !important;
+        background: rgba(99,102,241,0.08) !important;
+        border-color: rgba(99,102,241,0.15) !important;
+        color: #6366f1 !important;
     }}
 
     /* ── Alert Overrides ── */
@@ -307,13 +305,13 @@ st.markdown(f"""
     .footer-container {{
         margin-top: 3rem;
         padding: 1.5rem 0;
-        border-top: 1px solid {card_border};
+        border-top: 1px solid color-mix(in srgb, var(--text-color) 8%, transparent);
         text-align: center;
     }}
 
     .footer-text {{
         font-size: 0.78rem;
-        color: {text_secondary};
+        color: color-mix(in srgb, var(--text-color) 60%, transparent);
         line-height: 1.6;
     }}
 
@@ -324,15 +322,15 @@ st.markdown(f"""
 
     /* ── College Detail Card ── */
     .detail-card {{
-        background: {card_bg} !important;
-        border: 1px solid {card_border} !important;
+        background: color-mix(in srgb, var(--text-color) 3%, var(--background-color)) !important;
+        border: 1px solid color-mix(in srgb, var(--text-color) 8%, transparent) !important;
         border-radius: 16px;
         padding: 1.5rem;
     }}
 
     .detail-label {{
         font-size: 0.78rem;
-        color: {text_secondary} !important;
+        color: color-mix(in srgb, var(--text-color) 60%, transparent) !important;
         text-transform: uppercase;
         letter-spacing: 1px;
         font-weight: 800;
@@ -341,7 +339,7 @@ st.markdown(f"""
 
     .detail-value {{
         font-size: 1.05rem;
-        color: {text_primary} !important;
+        color: var(--text-color) !important;
         font-weight: 700;
         margin-bottom: 1.0rem;
     }}
@@ -349,13 +347,13 @@ st.markdown(f"""
     /* ── Branch Chip ── */
     .branch-chip {{
         display: inline-block;
-        background: {chip_bg} !important;
-        border: 1px solid {info_border} !important;
+        background: rgba(99,102,241,0.08) !important;
+        border: 1px solid rgba(99,102,241,0.15) !important;
         border-radius: 8px;
         padding: 4px 12px;
         margin: 3px 4px;
         font-size: 0.82rem;
-        color: {chip_text} !important;
+        color: #6366f1 !important;
         font-weight: 600;
         transition: background 0.2s ease, border-color 0.2s ease;
     }}
@@ -378,35 +376,40 @@ st.markdown(f"""
 
     /* Input overrides for light/dark modes */
     div[data-baseweb="select"] > div, div[data-baseweb="select"] *, input {{
-        color: {text_primary} !important;
-        background-color: {"#ffffff" if not is_dark else "rgba(255,255,255,0.03)"} !important;
+        color: var(--text-color) !important;
+        background-color: var(--card-bg) !important;
     }}
 
     div[role="listbox"] ul li {{
-        color: {text_primary} !important;
-        background-color: {"#ffffff" if not is_dark else "#0b0f19"} !important;
+        color: var(--text-color) !important;
+        background-color: var(--background-color) !important;
     }}
 
     .stMarkdown, p, li, label, .stSelectbox label, .stNumberInput label {{
-        color: {text_primary} !important;
+        color: var(--text-color) !important;
     }}
 </style>
 """, unsafe_allow_html=True)
 
 
 # ── Plotly Theme Helper ───────────────────────────────────────────────────────
-def apply_plotly_dark_theme(fig, height=400):
-    """Apply consistent dark theme to all Plotly figures."""
+def apply_plotly_theme(fig, is_dark, height=400):
+    """Apply consistent theme to all Plotly figures based on dark/light mode selection."""
+    template = 'plotly_dark' if is_dark else 'plotly_white'
+    text_color = '#94a3b8' if is_dark else '#475569'
+    grid_color = 'rgba(255,255,255,0.06)' if is_dark else 'rgba(0,0,0,0.06)'
+    zeroline_color = 'rgba(255,255,255,0.1)' if is_dark else 'rgba(0,0,0,0.1)'
+
     fig.update_layout(
-        template='plotly_dark',
+        template=template,
         paper_bgcolor='rgba(0,0,0,0)',
         plot_bgcolor='rgba(0,0,0,0)',
-        font=dict(family='Inter, Plus Jakarta Sans, sans-serif', color='#94a3b8', size=12),
+        font=dict(family='Inter, Plus Jakarta Sans, sans-serif', color=text_color, size=12),
         margin=dict(l=20, r=20, t=40, b=20),
         height=height,
-        xaxis=dict(gridcolor='rgba(255,255,255,0.04)', zerolinecolor='rgba(255,255,255,0.06)'),
-        yaxis=dict(gridcolor='rgba(255,255,255,0.04)', zerolinecolor='rgba(255,255,255,0.06)'),
-        legend=dict(bgcolor='rgba(0,0,0,0)', bordercolor='rgba(255,255,255,0.05)'),
+        xaxis=dict(gridcolor=grid_color, zerolinecolor=zeroline_color),
+        yaxis=dict(gridcolor=grid_color, zerolinecolor=zeroline_color),
+        legend=dict(bgcolor='rgba(0,0,0,0)', bordercolor=grid_color),
     )
     return fig
 
@@ -734,13 +737,13 @@ with tab_pred:
                 ))
 
                 fig.update_layout(
-                    title=dict(text='Cutoff Rank History', font=dict(size=16, color='#e2e8f0')),
+                    title=dict(text='Cutoff Rank History', font=dict(size=16, color=('#e2e8f0' if is_dark else '#0f172a'))),
                     xaxis_title='Year',
                     yaxis_title='Closing Rank',
                     legend=dict(orientation='h', yanchor='bottom', y=1.02, xanchor='right', x=1),
                     hovermode='x unified'
                 )
-                apply_plotly_dark_theme(fig, height=420)
+                apply_plotly_theme(fig, is_dark, height=420)
 
                 st.plotly_chart(fig, use_container_width=True, config={'displayModeBar': False})
                 st.caption("Purple: Historical closing cutoff rank. Pink dashed: Your rank. Admission likely when cutoff is above your rank.")
@@ -794,7 +797,7 @@ with tab_analytics:
                 yaxis=dict(tickfont=dict(size=11)),
                 bargap=0.3
             )
-            apply_plotly_dark_theme(fig1, height=440)
+            apply_plotly_theme(fig1, is_dark, height=440)
             st.plotly_chart(fig1, use_container_width=True, config={'displayModeBar': False})
 
         with a2:
@@ -825,7 +828,7 @@ with tab_analytics:
                 yaxis=dict(tickfont=dict(size=11)),
                 bargap=0.3
             )
-            apply_plotly_dark_theme(fig2, height=440)
+            apply_plotly_theme(fig2, is_dark, height=440)
             st.plotly_chart(fig2, use_container_width=True, config={'displayModeBar': False})
 
     # ── Row 2: District Distribution + College Type ──
@@ -865,7 +868,7 @@ with tab_analytics:
             yaxis_title='Number of Colleges',
             bargap=0.25
         )
-        apply_plotly_dark_theme(fig3, height=400)
+        apply_plotly_theme(fig3, is_dark, height=400)
         st.plotly_chart(fig3, use_container_width=True, config={'displayModeBar': False})
 
     with b2:
@@ -886,16 +889,16 @@ with tab_analytics:
             labels=type_counts['college_type'],
             values=type_counts['count'],
             hole=0.45,
-            marker=dict(colors=colors_pie[:len(type_counts)], line=dict(color='#0b0f19', width=2)),
+            marker=dict(colors=colors_pie[:len(type_counts)], line=dict(color=('#0b0f19' if is_dark else '#ffffff'), width=2)),
             textinfo='label+percent',
-            textfont=dict(size=13, color='#e2e8f0'),
+            textfont=dict(size=13, color=('#e2e8f0' if is_dark else '#0f172a')),
             hovertemplate='%{label}<br>Count: %{value}<br>Share: %{percent}<extra></extra>'
         ))
         fig4.update_layout(
             showlegend=True,
-            legend=dict(font=dict(size=12, color='#94a3b8'))
+            legend=dict(font=dict(size=12, color=('#94a3b8' if is_dark else '#475569')))
         )
-        apply_plotly_dark_theme(fig4, height=400)
+        apply_plotly_theme(fig4, is_dark, height=400)
         st.plotly_chart(fig4, use_container_width=True, config={'displayModeBar': False})
 
 
