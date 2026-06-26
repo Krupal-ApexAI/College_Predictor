@@ -31,142 +31,73 @@ st.set_page_config(
     initial_sidebar_state="expanded"
 )
 
-# ── Theme Selection ───────────────────────────────────────────────────────────
-with st.sidebar:
-    st.markdown('<div class="sidebar-section" style="margin-top: 0; padding-bottom: 0.2rem; border-bottom: none;">🎨 UI Theme</div>', unsafe_allow_html=True)
-    is_dark = st.toggle("🌙 Dark Mode", value=True, help="Toggle between Light and Dark mode.")
-
-# Define all theme color variables
-if is_dark:
-    theme_css = """
-    :root {
-        --text-color: #e2e8f0;
-        --background-color: #0b0f19;
-        --card-bg: rgba(255, 255, 255, 0.03);
-        --card-border: rgba(255, 255, 255, 0.08);
-        --accent-purple: #c4b5fd;
-        --accent-pink: #f472b6;
-        --info-bg: rgba(99, 102, 241, 0.06);
-        --info-border: rgba(99, 102, 241, 0.15);
-        --info-text: #a5b4fc;
-        --chip-bg: rgba(99, 102, 241, 0.08);
-        --chip-text: #a5b4fc;
-        --color-safe: #10b981;
-        --color-moderate: #f59e0b;
-        --color-ambitious: #ef4444;
-        --background-gradient: linear-gradient(180deg, #0b0f19 0%, #0c101d 100%);
-        --sidebar-background: linear-gradient(180deg, #0b0f19 0%, #0f1629 100%);
-        --text-primary: #e2e8f0;
-        --text-secondary: #94a3b8;
-        --header-border: rgba(255, 255, 255, 0.06);
-        --chip-bg-hover: rgba(99, 102, 241, 0.15);
-    }
-    """
-else:
-    theme_css = """
-    :root {
-        --text-color: #0f172a;
-        --background-color: #f8fafc;
-        --card-bg: #ffffff;
-        --card-border: #e2e8f0;
-        --accent-purple: #4f46e5;
-        --accent-pink: #db2777;
-        --info-bg: rgba(79, 70, 229, 0.05);
-        --info-border: rgba(79, 70, 229, 0.15);
-        --info-text: #4f46e5;
-        --chip-bg: rgba(79, 70, 229, 0.08);
-        --chip-text: #4f46e5;
-        --color-safe: #059669;
-        --color-moderate: #d97706;
-        --color-ambitious: #dc2626;
-        --background-gradient: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
-        --sidebar-background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
-        --text-primary: #0f172a;
-        --text-secondary: #475569;
-        --header-border: #cbd5e1;
-        --chip-bg-hover: rgba(79, 70, 229, 0.15);
-    }
-    """
-
-# ── Dynamic Stylesheet Injection ──────────────────────────────────────────────
-st.markdown(f"""
+# ── Premium CSS — Auto-adapts to Streamlit's Native Theme ─────────────────────
+st.markdown("""
 <style>
-    {theme_css}
-
     /* ── Google Fonts ── */
     @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
 
     /* ── Global Reset & Typography ── */
-    html, body, [class*="css"], .stMarkdown, p, li, label, span, div, h1, h2, h3, h4, h5, h6 {{
+    html, body, [class*="css"], .stMarkdown, p, li, label, span, div, h1, h2, h3, h4, h5, h6 {
         font-family: 'Inter', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
         -webkit-font-smoothing: antialiased;
-    }}
+    }
 
-    h1, h2, h3, h4, h5, h6 {{
+    h1, h2, h3, h4, h5, h6 {
         font-family: 'Outfit', sans-serif !important;
         font-weight: 700 !important;
         letter-spacing: -0.3px;
         color: var(--text-color) !important;
-    }}
+    }
 
-    p, li, label, span, div {{
+    p, li, label, span, div {
         color: var(--text-color);
-    }}
+    }
 
     /* ── Main Container ── */
-    .main .block-container {{
+    .main .block-container {
         padding-top: 1.5rem;
         padding-bottom: 2rem;
         max-width: 1280px;
-    }}
+    }
 
     /* ── Custom Scrollbar ── */
-    ::-webkit-scrollbar {{ width: 6px; height: 6px; }}
-    ::-webkit-scrollbar-track {{ background: rgba(255,255,255,0.02); }}
-    ::-webkit-scrollbar-thumb {{ background: rgba(99,102,241,0.3); border-radius: 3px; }}
-    ::-webkit-scrollbar-thumb:hover {{ background: rgba(99,102,241,0.5); }}
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: rgba(255,255,255,0.02); }
+    ::-webkit-scrollbar-thumb { background: rgba(99,102,241,0.3); border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(99,102,241,0.5); }
 
-    /* Force App backgrounds */
-    .stApp, [data-testid="stAppViewContainer"], .main, [data-testid="stHeader"], html, body {{
-        background: var(--background-gradient) !important;
-        background-color: var(--background-color) !important;
-        background-image: none !important;
-        color: var(--text-color) !important;
-    }}
+    /* ── Sidebar ── */
+    section[data-testid="stSidebar"] {
+        border-right: 1px solid color-mix(in srgb, var(--text-color) 8%, transparent) !important;
+    }
 
-    /* Force Sidebar background */
-    section[data-testid="stSidebar"] {{
-        background: var(--sidebar-background) !important;
-        background-color: var(--background-color) !important;
-        border-right: 1px solid var(--card-border) !important;
-    }}
-
-    section[data-testid="stSidebar"] label {{
-        color: var(--text-secondary) !important;
+    section[data-testid="stSidebar"] label {
+        color: color-mix(in srgb, var(--text-color) 60%, transparent) !important;
         font-weight: 700 !important;
         font-size: 0.82rem !important;
         text-transform: uppercase;
         letter-spacing: 0.5px;
-    }}
+    }
 
     /* ── Glassmorphism Card ── */
-    .glass-card {{
+    .glass-card {
         background: color-mix(in srgb, var(--text-color) 3%, var(--background-color)) !important;
         border: 1px solid color-mix(in srgb, var(--text-color) 8%, transparent) !important;
         border-radius: 16px;
         padding: 1.5rem;
         box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
         transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
-    }}
+    }
 
-    .glass-card:hover {{
+    .glass-card:hover {
         transform: translateY(-2px);
         border-color: rgba(99,102,241,0.3) !important;
         box-shadow: 0 8px 30px rgba(99, 102, 241, 0.08);
-    }}
+    }
 
     /* ── Metric Cards ── */
-    .metric-card {{
+    .metric-card {
         background: color-mix(in srgb, var(--text-color) 3%, var(--background-color)) !important;
         border: 1px solid color-mix(in srgb, var(--text-color) 8%, transparent) !important;
         border-radius: 16px;
@@ -174,32 +105,32 @@ st.markdown(f"""
         text-align: center;
         box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
         transition: transform 0.25s ease, border-color 0.25s ease;
-    }}
+    }
 
-    .metric-card:hover {{
+    .metric-card:hover {
         transform: translateY(-3px);
         border-color: rgba(139,92,246,0.3) !important;
-    }}
+    }
 
-    .metric-val {{
+    .metric-val {
         font-size: 1.9rem;
         font-weight: 800;
         font-family: 'Outfit', sans-serif;
         color: var(--text-color) !important;
         line-height: 1.1;
-    }}
+    }
 
-    .metric-lbl {{
+    .metric-lbl {
         font-size: 0.72rem;
         color: color-mix(in srgb, var(--text-color) 60%, transparent) !important;
         text-transform: uppercase;
         letter-spacing: 1.2px;
         margin-top: 0.4rem;
         font-weight: 700;
-    }}
+    }
 
     /* ── Status Pills ── */
-    .pill-safe {{
+    .pill-safe {
         display: inline-block;
         padding: 3px 10px;
         border-radius: 10px;
@@ -208,9 +139,9 @@ st.markdown(f"""
         background: rgba(16,185,129,0.12) !important;
         color: #10b981 !important;
         border: 1px solid rgba(16,185,129,0.2) !important;
-    }}
+    }
 
-    .pill-moderate {{
+    .pill-moderate {
         display: inline-block;
         padding: 3px 10px;
         border-radius: 10px;
@@ -219,9 +150,9 @@ st.markdown(f"""
         background: rgba(245,158,11,0.12) !important;
         color: #d97706 !important;
         border: 1px solid rgba(245,158,11,0.2) !important;
-    }}
+    }
 
-    .pill-ambitious {{
+    .pill-ambitious {
         display: inline-block;
         padding: 3px 10px;
         border-radius: 10px;
@@ -230,10 +161,10 @@ st.markdown(f"""
         background: rgba(239,68,68,0.12) !important;
         color: #ef4444 !important;
         border: 1px solid rgba(239,68,68,0.2) !important;
-    }}
+    }
 
     /* ── Section Headers ── */
-    .section-header {{
+    .section-header {
         font-family: 'Outfit', sans-serif;
         font-size: 1.15rem;
         font-weight: 800;
@@ -241,10 +172,10 @@ st.markdown(f"""
         margin: 1.5rem 0 0.8rem 0;
         padding-bottom: 0.5rem;
         border-bottom: 1px solid color-mix(in srgb, var(--text-color) 10%, transparent) !important;
-    }}
+    }
 
     /* ── Sidebar Section Headers ── */
-    .sidebar-section {{
+    .sidebar-section {
         font-family: 'Outfit', sans-serif;
         font-size: 0.9rem;
         font-weight: 700;
@@ -253,10 +184,10 @@ st.markdown(f"""
         padding-bottom: 0.4rem;
         border-bottom: 1px solid rgba(236, 72, 153, 0.15);
         letter-spacing: 0.3px;
-    }}
+    }
 
     /* ── Info Box ── */
-    .info-box {{
+    .info-box {
         background: rgba(99,102,241,0.06) !important;
         border: 1px solid rgba(99,102,241,0.15) !important;
         border-radius: 14px;
@@ -265,87 +196,87 @@ st.markdown(f"""
         font-size: 0.88rem;
         line-height: 1.6;
         margin: 1rem 0;
-    }}
+    }
 
-    .info-box strong {{
+    .info-box strong {
         color: var(--text-color) !important;
         font-weight: 700;
-    }}
+    }
 
     /* ── Tabs ── */
-    .stApp [data-baseweb="tab-list"] {{
+    .stApp [data-baseweb="tab-list"] {
         gap: 4px;
         background: color-mix(in srgb, var(--text-color) 3%, var(--background-color)) !important;
         border-radius: 12px;
         padding: 4px;
         border: 1px solid color-mix(in srgb, var(--text-color) 8%, transparent) !important;
-    }}
+    }
 
-    .stApp [data-baseweb="tab"] {{
+    .stApp [data-baseweb="tab"] {
         border-radius: 10px;
         padding: 8px 20px;
         font-weight: 700;
         font-size: 0.88rem;
         font-family: 'Inter', sans-serif;
         color: color-mix(in srgb, var(--text-color) 60%, transparent) !important;
-    }}
+    }
 
-    .stApp [aria-selected="true"] {{
+    .stApp [aria-selected="true"] {
         background: rgba(99,102,241,0.08) !important;
         border-color: rgba(99,102,241,0.15) !important;
         color: #6366f1 !important;
-    }}
+    }
 
     /* ── Alert Overrides ── */
-    .stAlert {{
+    .stAlert {
         border-radius: 14px !important;
-    }}
+    }
 
     /* ── Footer ── */
-    .footer-container {{
+    .footer-container {
         margin-top: 3rem;
         padding: 1.5rem 0;
         border-top: 1px solid color-mix(in srgb, var(--text-color) 8%, transparent);
         text-align: center;
-    }}
+    }
 
-    .footer-text {{
+    .footer-text {
         font-size: 0.78rem;
         color: color-mix(in srgb, var(--text-color) 60%, transparent);
         line-height: 1.6;
-    }}
+    }
 
-    .footer-text a {{
+    .footer-text a {
         color: #6366f1;
         text-decoration: none;
-    }}
+    }
 
     /* ── College Detail Card ── */
-    .detail-card {{
+    .detail-card {
         background: color-mix(in srgb, var(--text-color) 3%, var(--background-color)) !important;
         border: 1px solid color-mix(in srgb, var(--text-color) 8%, transparent) !important;
         border-radius: 16px;
         padding: 1.5rem;
-    }}
+    }
 
-    .detail-label {{
+    .detail-label {
         font-size: 0.78rem;
         color: color-mix(in srgb, var(--text-color) 60%, transparent) !important;
         text-transform: uppercase;
         letter-spacing: 1px;
         font-weight: 800;
         margin-bottom: 0.25rem;
-    }}
+    }
 
-    .detail-value {{
+    .detail-value {
         font-size: 1.05rem;
         color: var(--text-color) !important;
         font-weight: 700;
         margin-bottom: 1.0rem;
-    }}
+    }
 
     /* ── Branch Chip ── */
-    .branch-chip {{
+    .branch-chip {
         display: inline-block;
         background: rgba(99,102,241,0.08) !important;
         border: 1px solid rgba(99,102,241,0.15) !important;
@@ -356,10 +287,10 @@ st.markdown(f"""
         color: #6366f1 !important;
         font-weight: 600;
         transition: background 0.2s ease, border-color 0.2s ease;
-    }}
+    }
 
     /* ── Download Button ── */
-    .stDownloadButton > button {{
+    .stDownloadButton > button {
         background: linear-gradient(135deg, #6366f1, #8b5cf6) !important;
         color: white !important;
         border: none !important;
@@ -367,49 +298,29 @@ st.markdown(f"""
         font-weight: 600 !important;
         padding: 0.5rem 1.5rem !important;
         transition: opacity 0.2s ease, transform 0.2s ease !important;
-    }}
+    }
 
-    .stDownloadButton > button:hover {{
+    .stDownloadButton > button:hover {
         opacity: 0.9 !important;
         transform: translateY(-1px) !important;
-    }}
-
-    /* Input overrides for light/dark modes */
-    div[data-baseweb="select"] > div, div[data-baseweb="select"] *, input {{
-        color: var(--text-color) !important;
-        background-color: var(--card-bg) !important;
-    }}
-
-    div[role="listbox"] ul li {{
-        color: var(--text-color) !important;
-        background-color: var(--background-color) !important;
-    }}
-
-    .stMarkdown, p, li, label, .stSelectbox label, .stNumberInput label {{
-        color: var(--text-color) !important;
-    }}
+    }
 </style>
 """, unsafe_allow_html=True)
 
 
 # ── Plotly Theme Helper ───────────────────────────────────────────────────────
-def apply_plotly_theme(fig, is_dark, height=400):
-    """Apply consistent theme to all Plotly figures based on dark/light mode selection."""
-    template = 'plotly_dark' if is_dark else 'plotly_white'
-    text_color = '#94a3b8' if is_dark else '#475569'
-    grid_color = 'rgba(255,255,255,0.06)' if is_dark else 'rgba(0,0,0,0.06)'
-    zeroline_color = 'rgba(255,255,255,0.1)' if is_dark else 'rgba(0,0,0,0.1)'
-
+def apply_plotly_dark_theme(fig, height=400):
+    """Apply consistent high-contrast transparent theme to all Plotly figures."""
     fig.update_layout(
-        template=template,
+        template='plotly_dark',
         paper_bgcolor='rgba(0,0,0,0)',
         plot_bgcolor='rgba(0,0,0,0)',
-        font=dict(family='Inter, Plus Jakarta Sans, sans-serif', color=text_color, size=12),
+        font=dict(family='Inter, Plus Jakarta Sans, sans-serif', color='#64748b', size=12),
         margin=dict(l=20, r=20, t=40, b=20),
         height=height,
-        xaxis=dict(gridcolor=grid_color, zerolinecolor=zeroline_color),
-        yaxis=dict(gridcolor=grid_color, zerolinecolor=zeroline_color),
-        legend=dict(bgcolor='rgba(0,0,0,0)', bordercolor=grid_color),
+        xaxis=dict(gridcolor='rgba(128,128,128,0.08)', zerolinecolor='rgba(128,128,128,0.12)'),
+        yaxis=dict(gridcolor='rgba(128,128,128,0.08)', zerolinecolor='rgba(128,128,128,0.12)'),
+        legend=dict(bgcolor='rgba(0,0,0,0)', bordercolor='rgba(128,128,128,0.08)'),
     )
     return fig
 
@@ -737,13 +648,13 @@ with tab_pred:
                 ))
 
                 fig.update_layout(
-                    title=dict(text='Cutoff Rank History', font=dict(size=16, color=('#e2e8f0' if is_dark else '#0f172a'))),
+                    title=dict(text='Cutoff Rank History', font=dict(size=16, color='#e2e8f0')),
                     xaxis_title='Year',
                     yaxis_title='Closing Rank',
                     legend=dict(orientation='h', yanchor='bottom', y=1.02, xanchor='right', x=1),
                     hovermode='x unified'
                 )
-                apply_plotly_theme(fig, is_dark, height=420)
+                apply_plotly_dark_theme(fig, height=420)
 
                 st.plotly_chart(fig, use_container_width=True, config={'displayModeBar': False})
                 st.caption("Purple: Historical closing cutoff rank. Pink dashed: Your rank. Admission likely when cutoff is above your rank.")
@@ -797,7 +708,7 @@ with tab_analytics:
                 yaxis=dict(tickfont=dict(size=11)),
                 bargap=0.3
             )
-            apply_plotly_theme(fig1, is_dark, height=440)
+            apply_plotly_dark_theme(fig1, height=440)
             st.plotly_chart(fig1, use_container_width=True, config={'displayModeBar': False})
 
         with a2:
@@ -828,7 +739,7 @@ with tab_analytics:
                 yaxis=dict(tickfont=dict(size=11)),
                 bargap=0.3
             )
-            apply_plotly_theme(fig2, is_dark, height=440)
+            apply_plotly_dark_theme(fig2, height=440)
             st.plotly_chart(fig2, use_container_width=True, config={'displayModeBar': False})
 
     # ── Row 2: District Distribution + College Type ──
@@ -868,7 +779,7 @@ with tab_analytics:
             yaxis_title='Number of Colleges',
             bargap=0.25
         )
-        apply_plotly_theme(fig3, is_dark, height=400)
+        apply_plotly_dark_theme(fig3, height=400)
         st.plotly_chart(fig3, use_container_width=True, config={'displayModeBar': False})
 
     with b2:
@@ -889,16 +800,16 @@ with tab_analytics:
             labels=type_counts['college_type'],
             values=type_counts['count'],
             hole=0.45,
-            marker=dict(colors=colors_pie[:len(type_counts)], line=dict(color=('#0b0f19' if is_dark else '#ffffff'), width=2)),
+            marker=dict(colors=colors_pie[:len(type_counts)], line=dict(color='#0b0f19', width=2)),
             textinfo='label+percent',
-            textfont=dict(size=13, color=('#e2e8f0' if is_dark else '#0f172a')),
+            textfont=dict(size=13, color='#e2e8f0'),
             hovertemplate='%{label}<br>Count: %{value}<br>Share: %{percent}<extra></extra>'
         ))
         fig4.update_layout(
             showlegend=True,
-            legend=dict(font=dict(size=12, color=('#94a3b8' if is_dark else '#475569')))
+            legend=dict(font=dict(size=12, color='#94a3b8'))
         )
-        apply_plotly_theme(fig4, is_dark, height=400)
+        apply_plotly_dark_theme(fig4, height=400)
         st.plotly_chart(fig4, use_container_width=True, config={'displayModeBar': False})
 
 
